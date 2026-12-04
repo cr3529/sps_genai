@@ -25,9 +25,11 @@ uv sync
 uv run python train_assignment5.py --max-samples 256 --sft-epochs 1 --rl-episodes 100
 ```
 
-The script creates train and held-out test DataLoaders, reports SFT training/test loss,
-samples rollouts, computes the format reward, and updates the policy with REINFORCE.
-The final adapter is saved to `models/gpt2_format_lora/`. The first run downloads the
+The script creates train and held-out test DataLoaders, performs question-answering SFT,
+warms up the required answer format on Nectar examples, and then samples rollouts and
+updates the policy with REINFORCE. It checks four held-out prompts and stops with an
+error if the trained policy does not emit both required markers. The final adapter is
+saved to `models/gpt2_format_lora/`. The first run downloads the
 GPT-2 base model and the Nectar dataset from Hugging Face. Increase `--max-samples`,
 `--sft-epochs`, and `--rl-episodes` for a longer run.
 
@@ -53,10 +55,10 @@ curl -X POST http://127.0.0.1:8000/generate_with_llm \
   -d '{"question":"What is reinforcement learning?","max_new_tokens":96}'
 ```
 
-The response includes the formatted `generated_text`, the model's unmodified
-`raw_generated_text`, and whether the raw completion earned the format reward. The API
-also accepts the Module 9 field name `start_word` as a compatibility alias for
-`question`. Existing `/generate` and `/generate_text` bigram endpoints remain available.
+The response includes the model's actual `generated_text` as `raw_generated_text`, plus
+the format reward and validity flag. The API also accepts the Module 9 field name
+`start_word` as a compatibility alias for `question`. Existing `/generate` and
+`/generate_text` bigram endpoints remain available.
 
 Worked calculations for the assignment's theory questions are in
 `docs/assignment5_theory.md`.

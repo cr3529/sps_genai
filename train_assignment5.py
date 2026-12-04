@@ -58,13 +58,31 @@ def load_nectar(max_samples: int, test_fraction: float, seed: int) -> tuple[list
     return rows[:split_at], rows[split_at:]
 
 
-def make_collate(tokenizer, max_length: int):
+def nectar_question(prompt: str) -> str:
+    """Remove Nectar's chat-role wrapper while retaining the user question."""
+    return prompt.split("Assistant:", 1)[0].replace("Human:", "", 1).strip()
+
+
+def make_collate(tokenizer, max_length: int, preserve_format_suffix: bool = False):
+    format_prefix_ids = tokenizer(" " + FORMAT_PREFIX, add_special_tokens=False)["input_ids"]
+    format_suffix_ids = tokenizer(" " + FORMAT_SUFFIX, add_special_tokens=False)["input_ids"]
+
     def collate(batch: list[tuple[str, str]]) -> dict[str, torch.Tensor]:
         input_rows, label_rows = [], []
         for prompt, answer in batch:
             prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
             answer_ids = tokenizer(" " + answer, add_special_tokens=False)["input_ids"]
-            answer_ids = answer_ids[: max(1, max_length // 2 - 1)] + [tokenizer.eos_token_id]
+            answer_budget = max(1, max_length // 2 - 1)
+            if preserve_format_suffix and len(answer_ids) > answer_budget:
+                body_budget = max(0, answer_budget - len(format_prefix_ids) - len(format_suffix_ids))
+                answer_ids = (
+                    format_prefix_ids
+                    + answer_ids[len(format_prefix_ids) : len(format_prefix_ids) + body_budget]
+                    + format_suffix_ids
+                )
+            else:
+                answer_ids = answer_ids[:answer_budget]
+            answer_ids = answer_ids + [tokenizer.eos_token_id]
             prompt_budget = max(1, max_length - len(answer_ids))
             prompt_ids = prompt_ids[-prompt_budget:]
             input_ids = prompt_ids + answer_ids
@@ -146,6 +164,45 @@ def supervised_fine_tuning(model, tokenizer, train_rows, test_rows, args, device
         print(f"SFT held-out loss={sum(losses) / len(losses):.4f} ({len(test_data)} examples)")
 
 
+def format_supervised_fine_tuning(model, tokenizer, train_rows, args, device):
+    """Teach the selected response format before optimizing it with REINFORCE."""
+    examples = []
+    for source_prompt, answer in NectarPairs(train_rows).examples:
+        question = nectar_question(source_prompt)
+        answer = " ".join(answer.split())
+        target = f"{FORMAT_PREFIX} {answer} {FORMAT_SUFFIX}"
+        examples.append((format_prompt(question), target))
+    if not examples:
+        raise RuntimeError("No ranked Nectar answers were available for format warm-start training.")
+
+    collate = make_collate(tokenizer, args.max_length, preserve_format_suffix=True)
+    loader = DataLoader(
+        examples,
+        batch_size=args.batch_size,
+        shuffle=True,
+        collate_fn=collate,
+    )
+    optimizer = torch.optim.AdamW(
+        (parameter for parameter in model.parameters() if parameter.requires_grad),
+        lr=args.format_sft_learning_rate,
+    )
+    for epoch in range(args.format_sft_epochs):
+        model.train()
+        total = 0.0
+        for batch in loader:
+            batch = {key: value.to(device) for key, value in batch.items()}
+            optimizer.zero_grad(set_to_none=True)
+            loss = model(**batch).loss
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            total += float(loss.detach())
+        print(
+            f"Format SFT epoch {epoch + 1}: "
+            f"train loss={total / max(1, len(loader)):.4f} ({len(examples)} examples)"
+        )
+
+
 def reinforce_format(model, tokenizer, rows, args, device):
     """Module 11 REINFORCE stage: reward sampled completions by format."""
     optimizer = torch.optim.AdamW(
@@ -160,7 +217,7 @@ def reinforce_format(model, tokenizer, rows, args, device):
     model.train()
     for episode in range(args.rl_episodes):
         source_prompt = random.choice(prompts)
-        question = source_prompt.split("Assistant:", 1)[0].replace("Human:", "", 1).strip()
+        question = nectar_question(source_prompt)
         prompt = format_prompt(question)
         encoded = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=800).to(device)
         with torch.no_grad():
@@ -188,7 +245,8 @@ def reinforce_format(model, tokenizer, rows, args, device):
         action_log_probs = torch.log_softmax(action_logits, dim=-1)
         selected = action_log_probs.gather(-1, completion_ids.unsqueeze(-1)).squeeze(-1)
         advantage = reward - baseline
-        loss = -(selected.mean() * advantage)
+        # REINFORCE uses the sum of log probabilities along the sampled trajectory.
+        loss = -(selected.sum() * advantage)
 
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
@@ -200,7 +258,7 @@ def reinforce_format(model, tokenizer, rows, args, device):
             print(
                 f"RL episode {episode + 1}/{args.rl_episodes}: "
                 f"reward={reward:.1f}, baseline={baseline:.3f}, "
-                f"format_valid={reward > 0}, loss={float(loss.detach()):.4f}"
+                f"format_valid={reward == 1.0}, loss={float(loss.detach()):.4f}"
             )
 
 
@@ -212,6 +270,8 @@ def parse_args():
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--max-length", type=int, default=256)
     parser.add_argument("--sft-learning-rate", type=float, default=2e-4)
+    parser.add_argument("--format-sft-epochs", type=int, default=2)
+    parser.add_argument("--format-sft-learning-rate", type=float, default=1e-4)
     parser.add_argument("--rl-episodes", type=int, default=100)
     parser.add_argument("--rl-max-new-tokens", type=int, default=48)
     parser.add_argument("--rl-learning-rate", type=float, default=5e-5)
@@ -235,7 +295,36 @@ def main():
     train_rows, test_rows = load_nectar(args.max_samples, args.test_fraction, args.seed)
     model, tokenizer = build_model_and_tokenizer()
     supervised_fine_tuning(model, tokenizer, train_rows, test_rows, args, device)
+    format_supervised_fine_tuning(model, tokenizer, train_rows, args, device)
     reinforce_format(model, tokenizer, train_rows, args, device)
+
+    # Validate that the trained policy itself emits the requested markers before saving it.
+    model.eval()
+    validation_questions = [
+        "What is reinforcement learning?",
+        "Why do organizations define business terms?",
+        "What is a neural network?",
+        "How can a model learn from feedback?",
+    ]
+    valid_count = 0
+    for question in validation_questions:
+        prompt = format_prompt(question)
+        encoded = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=800).to(device)
+        with torch.no_grad():
+            output = model.generate(
+                **encoded,
+                max_new_tokens=96,
+                do_sample=False,
+                pad_token_id=tokenizer.eos_token_id,
+                eos_token_id=tokenizer.eos_token_id,
+            )
+        text = tokenizer.decode(output[0, encoded["input_ids"].shape[1] :], skip_special_tokens=True).strip()
+        valid = format_reward(text) == 1.0
+        valid_count += int(valid)
+        print(f"Format validation: valid={valid}; completion={text!r}")
+    print(f"Greedy format validation: {valid_count}/{len(validation_questions)}")
+    if valid_count < len(validation_questions):
+        raise RuntimeError("The trained policy failed greedy response-format validation.")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(args.output_dir)
