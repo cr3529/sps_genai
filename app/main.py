@@ -9,7 +9,7 @@ from app.bigram_model import BigramModel
 from app.digit_generator import MAX_SAMPLES, DigitGenerator
 from app.image_classifier import CIFAR10_CLASSES, ImageClassifier
 from app.generative_routes import router as generative_router
-from app.llm_policy import FORMAT_SUFFIX, format_reward, format_valid, get_llm_policy
+from app.llm_policy import format_reward, format_valid, get_llm_policy
 
 torch.set_num_threads(4)
 app = FastAPI(title="Applied Generative AI", version="5.0")
@@ -80,15 +80,8 @@ def generate_with_llm(request: LLMGenerationRequest):
     raw_text = generated.strip()
     score = format_reward(raw_text)
     valid = format_valid(raw_text)
-    # This display wrapper keeps the API's promised format even when a sampled
-    # completion misses the RL reward. The raw completion and reward stay visible.
-    answer = raw_text
-    if not answer.startswith("Answer:"):
-        answer = f"Answer: {answer}" if answer else "Answer:"
-    if not answer.endswith(FORMAT_SUFFIX):
-        answer = f"{answer.rstrip()}\n\n{FORMAT_SUFFIX}"
     return {
-        "generated_text": answer,
+        "generated_text": raw_text,
         "raw_generated_text": raw_text,
         "format_reward": score,
         "format_valid": valid,
