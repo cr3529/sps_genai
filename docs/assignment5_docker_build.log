@@ -1,17 +1,14 @@
 #0 building with "default" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 643B 0.0s done
-#1 DONE 0.1s
+#1 transferring dockerfile: 643B done
+#1 DONE 0.0s
 
-#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
-#2 ...
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
 
-#3 [auth] library/python:pull token for registry-1.docker.io
-#3 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
-#2 DONE 1.4s
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#3 DONE 0.4s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 108B done
@@ -25,125 +22,123 @@
 #6 ...
 
 #7 [internal] load build context
-#7 transferring context: 23.46MB 0.1s done
+#7 transferring context: 23.47MB 0.1s done
 #7 DONE 0.1s
 
 #6 [ 1/11] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
-#6 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 248B / 248B 0.1s done
-#6 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0B / 13.68MB 0.2s
-#6 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 13.68MB / 13.68MB 0.2s done
-#6 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.34MB / 3.34MB 0.2s done
-#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 27.26MB / 28.25MB 0.3s
-#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.3s done
+#6 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 248B / 248B 0.0s done
+#6 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.34MB / 3.34MB 0.1s done
+#6 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 13.68MB / 13.68MB 0.1s done
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.2s done
 #6 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
 #6 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.7s done
-#6 DONE 1.1s
+#6 DONE 0.9s
 
 #6 [ 1/11] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 #6 extracting sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0.1s done
 #6 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f
-#6 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0.4s done
-#6 DONE 1.6s
+#6 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0.3s done
+#6 DONE 1.4s
 
 #6 [ 1/11] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 #6 extracting sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf done
-#6 DONE 1.6s
+#6 DONE 1.4s
 
 #8 [ 2/11] RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates
-#8 0.294 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-#8 0.303 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
-#8 0.303 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
-#8 0.360 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-#8 0.409 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-#8 0.454 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
-#8 1.169 Fetched 9425 kB in 1s (10.7 MB/s)
-#8 1.169 Reading package lists...
-#8 1.606 Reading package lists...
-#8 2.038 Building dependency tree...
-#8 2.141 Reading state information...
-#8 2.242 ca-certificates is already the newest version (20250419~deb12u2).
-#8 2.242 The following additional packages will be installed:
-#8 2.242   libbrotli1 libcurl4 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1 libsasl2-2
-#8 2.242   libsasl2-modules-db libssh2-1
-#8 2.243 Recommended packages:
-#8 2.243   libldap-common publicsuffix libsasl2-modules
-#8 2.303 The following NEW packages will be installed:
-#8 2.303   curl libbrotli1 libcurl4 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1
-#8 2.304   libsasl2-2 libsasl2-modules-db libssh2-1
-#8 2.324 0 upgraded, 10 newly installed, 0 to remove and 6 not upgraded.
-#8 2.324 Need to get 1614 kB of archives.
-#8 2.324 After this operation, 3813 kB of additional disk space will be used.
-#8 2.324 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
-#8 2.330 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
-#8 2.331 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
-#8 2.331 Get:4 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
-#8 2.333 Get:5 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
-#8 2.333 Get:6 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
-#8 2.334 Get:7 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
-#8 2.335 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
-#8 2.337 Get:9 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
-#8 2.339 Get:10 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
-#8 2.440 debconf: delaying package configuration, since apt-utils is not installed
-#8 2.463 Fetched 1614 kB in 0s (45.7 MB/s)
-#8 2.476 Selecting previously unselected package libbrotli1:amd64.
-#8 2.476 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
-#8 2.484 Preparing to unpack .../0-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
-#8 2.486 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
-#8 2.518 Selecting previously unselected package libsasl2-modules-db:amd64.
-#8 2.520 Preparing to unpack .../1-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
-#8 2.521 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
-#8 2.536 Selecting previously unselected package libsasl2-2:amd64.
-#8 2.538 Preparing to unpack .../2-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
-#8 2.539 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
-#8 2.557 Selecting previously unselected package libldap-2.5-0:amd64.
-#8 2.559 Preparing to unpack .../3-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
-#8 2.559 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
-#8 2.585 Selecting previously unselected package libnghttp2-14:amd64.
-#8 2.587 Preparing to unpack .../4-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
-#8 2.588 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
-#8 2.606 Selecting previously unselected package libpsl5:amd64.
-#8 2.608 Preparing to unpack .../5-libpsl5_0.21.2-1_amd64.deb ...
-#8 2.609 Unpacking libpsl5:amd64 (0.21.2-1) ...
-#8 2.626 Selecting previously unselected package librtmp1:amd64.
-#8 2.628 Preparing to unpack .../6-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
-#8 2.629 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
-#8 2.646 Selecting previously unselected package libssh2-1:amd64.
-#8 2.648 Preparing to unpack .../7-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
-#8 2.653 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
-#8 2.677 Selecting previously unselected package libcurl4:amd64.
-#8 2.679 Preparing to unpack .../8-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
-#8 2.680 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
-#8 2.712 Selecting previously unselected package curl.
-#8 2.715 Preparing to unpack .../9-curl_7.88.1-10+deb12u15_amd64.deb ...
-#8 2.715 Unpacking curl (7.88.1-10+deb12u15) ...
-#8 2.749 Setting up libpsl5:amd64 (0.21.2-1) ...
-#8 2.751 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
-#8 2.753 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
-#8 2.755 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
-#8 2.756 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
-#8 2.760 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
-#8 2.762 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
-#8 2.764 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
-#8 2.766 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
-#8 2.768 Setting up curl (7.88.1-10+deb12u15) ...
-#8 2.770 Processing triggers for libc-bin (2.36-9+deb12u14) ...
-#8 DONE 3.0s
+#8 0.199 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 0.208 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.209 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 0.261 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#8 0.309 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#8 0.353 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#8 1.066 Fetched 9425 kB in 1s (10.6 MB/s)
+#8 1.066 Reading package lists...
+#8 1.476 Reading package lists...
+#8 1.881 Building dependency tree...
+#8 1.968 Reading state information...
+#8 2.056 ca-certificates is already the newest version (20250419~deb12u2).
+#8 2.056 The following additional packages will be installed:
+#8 2.056   libbrotli1 libcurl4 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1 libsasl2-2
+#8 2.056   libsasl2-modules-db libssh2-1
+#8 2.057 Recommended packages:
+#8 2.057   libldap-common publicsuffix libsasl2-modules
+#8 2.113 The following NEW packages will be installed:
+#8 2.113   curl libbrotli1 libcurl4 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1
+#8 2.113   libsasl2-2 libsasl2-modules-db libssh2-1
+#8 2.150 0 upgraded, 10 newly installed, 0 to remove and 6 not upgraded.
+#8 2.150 Need to get 1614 kB of archives.
+#8 2.150 After this operation, 3813 kB of additional disk space will be used.
+#8 2.150 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#8 2.185 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#8 2.187 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#8 2.189 Get:4 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#8 2.191 Get:5 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#8 2.194 Get:6 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#8 2.196 Get:7 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#8 2.200 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#8 2.203 Get:9 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#8 2.206 Get:10 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#8 2.294 debconf: delaying package configuration, since apt-utils is not installed
+#8 2.314 Fetched 1614 kB in 0s (17.9 MB/s)
+#8 2.327 Selecting previously unselected package libbrotli1:amd64.
+#8 2.327 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#8 2.334 Preparing to unpack .../0-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#8 2.336 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#8 2.366 Selecting previously unselected package libsasl2-modules-db:amd64.
+#8 2.368 Preparing to unpack .../1-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#8 2.368 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 2.383 Selecting previously unselected package libsasl2-2:amd64.
+#8 2.384 Preparing to unpack .../2-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#8 2.385 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 2.403 Selecting previously unselected package libldap-2.5-0:amd64.
+#8 2.405 Preparing to unpack .../3-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#8 2.406 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 2.431 Selecting previously unselected package libnghttp2-14:amd64.
+#8 2.432 Preparing to unpack .../4-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#8 2.433 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#8 2.451 Selecting previously unselected package libpsl5:amd64.
+#8 2.452 Preparing to unpack .../5-libpsl5_0.21.2-1_amd64.deb ...
+#8 2.453 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#8 2.469 Selecting previously unselected package librtmp1:amd64.
+#8 2.471 Preparing to unpack .../6-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#8 2.472 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#8 2.488 Selecting previously unselected package libssh2-1:amd64.
+#8 2.490 Preparing to unpack .../7-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#8 2.491 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#8 2.514 Selecting previously unselected package libcurl4:amd64.
+#8 2.515 Preparing to unpack .../8-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#8 2.516 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#8 2.548 Selecting previously unselected package curl.
+#8 2.549 Preparing to unpack .../9-curl_7.88.1-10+deb12u15_amd64.deb ...
+#8 2.550 Unpacking curl (7.88.1-10+deb12u15) ...
+#8 2.583 Setting up libpsl5:amd64 (0.21.2-1) ...
+#8 2.585 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#8 2.587 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#8 2.589 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 2.591 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#8 2.592 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 2.594 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#8 2.596 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 2.598 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#8 2.600 Setting up curl (7.88.1-10+deb12u15) ...
+#8 2.602 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#8 DONE 2.8s
 
 #9 [ 3/11] ADD https://astral.sh/uv/install.sh /uv-installer.sh
 #9 DONE 0.0s
 
 #10 [ 4/11] RUN sh /uv-installer.sh && rm /uv-installer.sh
-#10 0.170 downloading uv 0.13.13 x86_64-unknown-linux-gnu
-#10 0.798 installing to /root/.local/bin
-#10 0.804   uv
-#10 0.806   uvx
-#10 0.810 everything's installed!
-#10 0.831 
-#10 0.831 To add $HOME/.local/bin to your PATH, either restart your shell or run:
-#10 0.831 
-#10 0.831     source $HOME/.local/bin/env (sh, bash, zsh)
-#10 0.831     source $HOME/.local/bin/env.fish (fish)
-#10 DONE 0.9s
+#10 0.159 downloading uv 0.13.13 x86_64-unknown-linux-gnu
+#10 0.610 installing to /root/.local/bin
+#10 0.617   uv
+#10 0.619   uvx
+#10 0.623 everything's installed!
+#10 0.643 
+#10 0.643 To add $HOME/.local/bin to your PATH, either restart your shell or run:
+#10 0.643 
+#10 0.643     source $HOME/.local/bin/env (sh, bash, zsh)
+#10 0.643     source $HOME/.local/bin/env.fish (fish)
+#10 DONE 0.7s
 
 #11 [ 5/11] WORKDIR /code
 #11 DONE 0.0s
@@ -152,164 +147,164 @@
 #12 DONE 0.0s
 
 #13 [ 7/11] RUN uv sync --frozen
-#13 0.310 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
-#13 0.310 Creating virtual environment at: .venv
-#13 0.412 Downloading sympy (6.0MiB)
-#13 0.413 Downloading networkx (2.0MiB)
-#13 0.413 Downloading pydantic-core (2.0MiB)
-#13 0.413 Downloading pygments (1.2MiB)
-#13 0.419 Downloading torchvision (1.6MiB)
-#13 0.420 Downloading torch (187.2MiB)
-#13 0.426 Downloading spacy (33.9MiB)
-#13 0.426 Downloading aiohttp (1.8MiB)
-#13 0.427 Downloading numpy (15.9MiB)
-#13 0.427 Downloading pandas (11.5MiB)
-#13 0.428 Downloading hf-xet (4.1MiB)
-#13 0.429 Downloading tokenizers (3.1MiB)
-#13 0.429 Downloading pillow (6.6MiB)
-#13 0.430 Downloading blis (10.8MiB)
-#13 0.430 Downloading srsly (1.2MiB)
-#13 0.430 Downloading matplotlib (9.4MiB)
-#13 0.431 Downloading uvloop (4.2MiB)
-#13 0.431 Downloading thinc (3.7MiB)
-#13 0.432 Downloading fonttools (5.2MiB)
-#13 0.432 Downloading transformers (11.4MiB)
-#13 0.432 Downloading pyarrow (52.5MiB)
-#13 0.432 Downloading kiwisolver (1.4MiB)
-#13 0.501 Downloading en-core-web-lg (382.1MiB)
-#13 0.582  Downloaded torchvision
-#13 0.868  Downloaded srsly
-#13 0.886  Downloaded kiwisolver
-#13 0.889  Downloaded pygments
-#13 0.967  Downloaded aiohttp
-#13 0.967  Downloaded networkx
-#13 0.967  Downloaded pydantic-core
-#13 1.057  Downloaded tokenizers
-#13 1.130  Downloaded hf-xet
-#13 1.131  Downloaded thinc
-#13 1.162  Downloaded uvloop
-#13 1.260  Downloaded fonttools
-#13 1.295  Downloaded pillow
-#13 1.427  Downloaded sympy
-#13 1.456  Downloaded matplotlib
-#13 1.499  Downloaded blis
-#13 1.632  Downloaded numpy
-#13 1.739  Downloaded pandas
-#13 1.739  Downloaded transformers
-#13 1.947  Downloaded spacy
-#13 2.121  Downloaded pyarrow
-#13 3.890  Downloaded en-core-web-lg
-#13 3.907  Downloaded torch
-#13 3.907 Prepared 107 packages in 3.59s
-#13 4.800 Installed 107 packages in 893ms
-#13 4.800  + accelerate==1.16.0
-#13 4.800  + agent-detector==2.0.0
-#13 4.801  + aiohappyeyeballs==2.7.1
-#13 4.801  + aiohttp==3.14.5
-#13 4.801  + aiosignal==1.4.0
-#13 4.801  + annotated-doc==0.0.5
-#13 4.801  + annotated-types==0.8.0
-#13 4.801  + anyio==4.15.1
-#13 4.801  + attrs==26.1.0
-#13 4.801  + blis==1.3.3
-#13 4.801  + catalogue==2.0.10
-#13 4.801  + certifi==2026.7.22
-#13 4.801  + charset-normalizer==3.5.1
-#13 4.801  + click==8.5.0
-#13 4.801  + cloudpathlib==0.25.0
-#13 4.801  + confection==1.3.3
-#13 4.801  + contourpy==1.4.0
-#13 4.801  + cycler==0.12.1
-#13 4.801  + cymem==2.0.13
-#13 4.801  + datasets==5.0.1
-#13 4.801  + detect-installer==0.2.1
-#13 4.801  + dill==0.4.1
-#13 4.801  + dnspython==2.8.0
-#13 4.801  + email-validator==2.3.0
-#13 4.801  + en-core-web-lg==3.8.0 (from https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl)
-#13 4.801  + fastapi==0.141.1
-#13 4.801  + fastapi-cli==0.0.32
-#13 4.801  + fastapi-cloud-cli==0.26.0
-#13 4.801  + fastar==0.12.0
-#13 4.801  + filelock==4.1.1
-#13 4.801  + fonttools==4.68.0
-#13 4.801  + frozenlist==1.8.0
-#13 4.801  + fsspec==2026.6.0
-#13 4.801  + h11==0.16.0
-#13 4.801  + hf-xet==1.8.0
-#13 4.802  + httpcore==1.0.9
-#13 4.802  + httptools==0.8.0
-#13 4.802  + httpx==0.28.1
-#13 4.802  + huggingface-hub==0.36.2
-#13 4.802  + idna==3.20
-#13 4.802  + jinja2==3.1.6
-#13 4.802  + kiwisolver==1.5.1
-#13 4.802  + markdown-it-py==4.2.0
-#13 4.802  + markupsafe==3.0.3
-#13 4.802  + matplotlib==3.11.2
-#13 4.802  + mdurl==0.1.2
-#13 4.802  + mpmath==1.3.0
-#13 4.802  + multidict==7.2.1
-#13 4.802  + multiprocess==0.70.19
-#13 4.802  + murmurhash==1.0.15
-#13 4.802  + networkx==3.7
-#13 4.802  + numpy==2.5.3
-#13 4.802  + packaging==26.3
-#13 4.802  + pandas==3.1.2
-#13 4.802  + peft==0.22.0
-#13 4.802  + pillow==12.3.0
-#13 4.802  + preshed==3.0.13
-#13 4.802  + propcache==0.5.4
-#13 4.802  + psutil==7.2.2
-#13 4.802  + pyarrow==26.0.1
-#13 4.802  + pydantic==2.13.5
-#13 4.802  + pydantic-core==2.46.5
-#13 4.802  + pydantic-extra-types==2.11.1
-#13 4.802  + pydantic-settings==2.15.0
-#13 4.802  + pygments==2.21.0
-#13 4.802  + pyparsing==3.3.3
-#13 4.802  + python-dateutil==3.0.0
-#13 4.802  + python-dotenv==1.2.3
-#13 4.802  + python-multipart==0.0.32
-#13 4.802  + pyyaml==6.0.3
-#13 4.802  + regex==2026.12.2
-#13 4.802  + requests==2.34.2
-#13 4.803  + rich==15.0.0
-#13 4.803  + rich-toolkit==0.20.5
-#13 4.803  + rignore==0.8.1
-#13 4.803  + safetensors==0.8.0
-#13 4.803  + sentry-sdk==2.70.0
-#13 4.803  + setuptools==84.0.0
-#13 4.803  + shellingham==1.5.4
-#13 4.803  + six==1.17.0
-#13 4.803  + smart-open==8.0.1
-#13 4.803  + spacy==3.8.16
-#13 4.803  + spacy-legacy==3.0.12
-#13 4.803  + spacy-loggers==1.0.5
-#13 4.803  + srsly==2.5.4
-#13 4.803  + starlette==1.7.0
-#13 4.803  + sympy==1.14.0
-#13 4.803  + thinc==8.3.13
-#13 4.803  + tokenizers==0.22.2
-#13 4.803  + torch==2.14.1+cpu
-#13 4.803  + torchvision==0.29.1+cpu
-#13 4.803  + tqdm==4.70.1
-#13 4.803  + transformers==4.57.6
-#13 4.803  + typer==0.27.2
-#13 4.803  + typing-extensions==4.16.0
-#13 4.803  + typing-inspection==0.4.4
-#13 4.803  + tzdata==2026.6
-#13 4.803  + urllib3==2.8.0
-#13 4.803  + uvicorn==0.54.0
-#13 4.803  + uvloop==0.22.1
-#13 4.804  + wasabi==1.1.3
-#13 4.804  + watchfiles==1.3.0
-#13 4.804  + weasel==1.0.0
-#13 4.804  + websockets==17.1
-#13 4.804  + wrapt==2.5.0
-#13 4.804  + xxhash==4.1.0
-#13 4.804  + yarl==1.25.1
-#13 DONE 8.0s
+#13 0.299 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+#13 0.300 Creating virtual environment at: .venv
+#13 0.392 Downloading torch (187.2MiB)
+#13 0.399 Downloading torchvision (1.6MiB)
+#13 0.414 Downloading fonttools (5.2MiB)
+#13 0.414 Downloading srsly (1.2MiB)
+#13 0.416 Downloading transformers (11.4MiB)
+#13 0.421 Downloading pyarrow (52.5MiB)
+#13 0.421 Downloading spacy (33.9MiB)
+#13 0.422 Downloading numpy (15.9MiB)
+#13 0.423 Downloading blis (10.8MiB)
+#13 0.423 Downloading thinc (3.7MiB)
+#13 0.423 Downloading pillow (6.6MiB)
+#13 0.424 Downloading networkx (2.0MiB)
+#13 0.424 Downloading matplotlib (9.4MiB)
+#13 0.425 Downloading aiohttp (1.8MiB)
+#13 0.425 Downloading pandas (11.5MiB)
+#13 0.425 Downloading kiwisolver (1.4MiB)
+#13 0.426 Downloading sympy (6.0MiB)
+#13 0.426 Downloading uvloop (4.2MiB)
+#13 0.426 Downloading pygments (1.2MiB)
+#13 0.426 Downloading hf-xet (4.1MiB)
+#13 0.427 Downloading tokenizers (3.1MiB)
+#13 0.427 Downloading pydantic-core (2.0MiB)
+#13 0.524 Downloading en-core-web-lg (382.1MiB)
+#13 0.625  Downloaded torchvision
+#13 0.871  Downloaded srsly
+#13 0.894  Downloaded pygments
+#13 0.935  Downloaded kiwisolver
+#13 0.970  Downloaded aiohttp
+#13 1.020  Downloaded networkx
+#13 1.036  Downloaded pydantic-core
+#13 1.133  Downloaded tokenizers
+#13 1.194  Downloaded thinc
+#13 1.235  Downloaded hf-xet
+#13 1.258  Downloaded uvloop
+#13 1.316  Downloaded fonttools
+#13 1.381  Downloaded pillow
+#13 1.408  Downloaded sympy
+#13 1.578  Downloaded matplotlib
+#13 1.595  Downloaded blis
+#13 1.784  Downloaded numpy
+#13 1.821  Downloaded transformers
+#13 1.882  Downloaded pandas
+#13 2.033  Downloaded spacy
+#13 2.269  Downloaded pyarrow
+#13 4.105  Downloaded torch
+#13 4.702  Downloaded en-core-web-lg
+#13 4.713 Prepared 107 packages in 4.40s
+#13 5.571 Installed 107 packages in 857ms
+#13 5.571  + accelerate==1.16.0
+#13 5.573  + agent-detector==2.0.0
+#13 5.573  + aiohappyeyeballs==2.7.1
+#13 5.573  + aiohttp==3.14.5
+#13 5.573  + aiosignal==1.4.0
+#13 5.573  + annotated-doc==0.0.5
+#13 5.573  + annotated-types==0.8.0
+#13 5.573  + anyio==4.15.1
+#13 5.573  + attrs==26.1.0
+#13 5.573  + blis==1.3.3
+#13 5.573  + catalogue==2.0.10
+#13 5.573  + certifi==2026.7.22
+#13 5.573  + charset-normalizer==3.5.1
+#13 5.573  + click==8.5.0
+#13 5.573  + cloudpathlib==0.25.0
+#13 5.573  + confection==1.3.3
+#13 5.573  + contourpy==1.4.0
+#13 5.573  + cycler==0.12.1
+#13 5.573  + cymem==2.0.13
+#13 5.573  + datasets==5.0.1
+#13 5.573  + detect-installer==0.2.1
+#13 5.573  + dill==0.4.1
+#13 5.573  + dnspython==2.8.0
+#13 5.573  + email-validator==2.3.0
+#13 5.573  + en-core-web-lg==3.8.0 (from https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl)
+#13 5.573  + fastapi==0.141.1
+#13 5.573  + fastapi-cli==0.0.32
+#13 5.573  + fastapi-cloud-cli==0.26.0
+#13 5.573  + fastar==0.12.0
+#13 5.573  + filelock==4.1.1
+#13 5.573  + fonttools==4.68.0
+#13 5.573  + frozenlist==1.8.0
+#13 5.573  + fsspec==2026.6.0
+#13 5.573  + h11==0.16.0
+#13 5.573  + hf-xet==1.8.0
+#13 5.573  + httpcore==1.0.9
+#13 5.573  + httptools==0.8.0
+#13 5.573  + httpx==0.28.1
+#13 5.574  + huggingface-hub==0.36.2
+#13 5.574  + idna==3.20
+#13 5.574  + jinja2==3.1.6
+#13 5.574  + kiwisolver==1.5.1
+#13 5.574  + markdown-it-py==4.2.0
+#13 5.574  + markupsafe==3.0.3
+#13 5.574  + matplotlib==3.11.2
+#13 5.574  + mdurl==0.1.2
+#13 5.574  + mpmath==1.3.0
+#13 5.574  + multidict==7.2.1
+#13 5.574  + multiprocess==0.70.19
+#13 5.574  + murmurhash==1.0.15
+#13 5.575  + networkx==3.7
+#13 5.575  + numpy==2.5.3
+#13 5.575  + packaging==26.3
+#13 5.575  + pandas==3.1.2
+#13 5.575  + peft==0.22.0
+#13 5.575  + pillow==12.3.0
+#13 5.575  + preshed==3.0.13
+#13 5.575  + propcache==0.5.4
+#13 5.575  + psutil==7.2.2
+#13 5.575  + pyarrow==26.0.1
+#13 5.575  + pydantic==2.13.5
+#13 5.575  + pydantic-core==2.46.5
+#13 5.575  + pydantic-extra-types==2.11.1
+#13 5.575  + pydantic-settings==2.15.0
+#13 5.575  + pygments==2.21.0
+#13 5.575  + pyparsing==3.3.3
+#13 5.575  + python-dateutil==3.0.0
+#13 5.575  + python-dotenv==1.2.3
+#13 5.575  + python-multipart==0.0.32
+#13 5.575  + pyyaml==6.0.3
+#13 5.575  + regex==2026.12.2
+#13 5.575  + requests==2.34.2
+#13 5.575  + rich==15.0.0
+#13 5.576  + rich-toolkit==0.20.5
+#13 5.576  + rignore==0.8.1
+#13 5.576  + safetensors==0.8.0
+#13 5.576  + sentry-sdk==2.70.0
+#13 5.576  + setuptools==84.0.0
+#13 5.576  + shellingham==1.5.4
+#13 5.576  + six==1.17.0
+#13 5.576  + smart-open==8.0.1
+#13 5.576  + spacy==3.8.16
+#13 5.576  + spacy-legacy==3.0.12
+#13 5.576  + spacy-loggers==1.0.5
+#13 5.576  + srsly==2.5.4
+#13 5.576  + starlette==1.7.0
+#13 5.576  + sympy==1.14.0
+#13 5.576  + thinc==8.3.13
+#13 5.576  + tokenizers==0.22.2
+#13 5.576  + torch==2.14.1+cpu
+#13 5.576  + torchvision==0.29.1+cpu
+#13 5.576  + tqdm==4.70.1
+#13 5.576  + transformers==4.57.6
+#13 5.576  + typer==0.27.2
+#13 5.576  + typing-extensions==4.16.0
+#13 5.576  + typing-inspection==0.4.4
+#13 5.576  + tzdata==2026.6
+#13 5.576  + urllib3==2.8.0
+#13 5.576  + uvicorn==0.54.0
+#13 5.576  + uvloop==0.22.1
+#13 5.576  + wasabi==1.1.3
+#13 5.576  + watchfiles==1.3.0
+#13 5.577  + weasel==1.0.0
+#13 5.577  + websockets==17.1
+#13 5.577  + wrapt==2.5.0
+#13 5.577  + xxhash==4.1.0
+#13 5.577  + yarl==1.25.1
+#13 DONE 8.3s
 
 #14 [ 8/11] COPY ./app /code/app
 #14 DONE 0.4s
@@ -325,12 +320,12 @@
 
 #18 exporting to image
 #18 exporting layers
-#18 exporting layers 61.3s done
-#18 exporting manifest sha256:e01d6c6896603143de9e30aba7ebdacb6e1ebcba48f282b780181e7d7e29c3ac done
-#18 exporting config sha256:69bf12199d68b9869d8733ef440af6444107e99912ee569d1feb9bd9ca1d995b done
-#18 exporting attestation manifest sha256:ecc81b0da483a44a2c4348a05c1c1bb7b6ce728c4378640776410109ccd97a5f done
-#18 exporting manifest list sha256:5e4000f926a65e72ab80832623c43161d93aabe6888be24745183e07e26802a3 done
+#18 exporting layers 59.4s done
+#18 exporting manifest sha256:0825390f676b4c027639f8e7ab9ab984ca98e1ff301954ed98cae9d7688e72f6 done
+#18 exporting config sha256:aeb4de98fe12b54dc4aef95e75ca8245ccad8286eaceeba66850832a03d1704f done
+#18 exporting attestation manifest sha256:cc866caddd94ffaff5a51d3c3b943beedd82404a4c9a12d50dc2a648e4af82e5 done
+#18 exporting manifest list sha256:903a951bab0e08e2826e1fa03f2bad5c05a4d9adae973aa39c443d939e446c7b done
 #18 naming to docker.io/library/sps-genai-assignment5:latest done
 #18 unpacking to docker.io/library/sps-genai-assignment5:latest
-#18 unpacking to docker.io/library/sps-genai-assignment5:latest 15.4s done
-#18 DONE 76.7s
+#18 unpacking to docker.io/library/sps-genai-assignment5:latest 15.3s done
+#18 DONE 74.8s
