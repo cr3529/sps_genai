@@ -1,0 +1,20 @@
+/home/runner/work/sps_genai/sps_genai/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Token indices sequence length is longer than the specified maximum sequence length for this model (1317 > 1024). Running this sequence through the model will result in indexing errors
+`loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+Device: cpu; base model: openai-community/gpt2; Nectar rows: 256
+SFT epoch 1: train loss=2.5424
+SFT held-out loss=2.4485 (26 examples)
+RL episode 1/100: reward=-0.1, baseline=-0.005, format_valid=False, loss=-0.1000
+RL episode 10/100: reward=-0.1, baseline=-0.040, format_valid=False, loss=-0.1411
+RL episode 20/100: reward=-0.1, baseline=-0.064, format_valid=False, loss=-0.0574
+RL episode 30/100: reward=-0.1, baseline=-0.079, format_valid=False, loss=-0.0607
+RL episode 40/100: reward=-0.1, baseline=-0.087, format_valid=False, loss=-0.0227
+RL episode 50/100: reward=-0.1, baseline=-0.092, format_valid=False, loss=-0.0154
+RL episode 60/100: reward=-0.1, baseline=-0.095, format_valid=False, loss=-0.0156
+RL episode 70/100: reward=-0.1, baseline=-0.097, format_valid=False, loss=-0.0063
+RL episode 80/100: reward=-0.1, baseline=-0.098, format_valid=False, loss=-0.0053
+RL episode 90/100: reward=-0.1, baseline=-0.099, format_valid=False, loss=-0.0030
+RL episode 100/100: reward=-0.1, baseline=-0.099, format_valid=False, loss=-0.0015
+Saved final SFT + RL LoRA policy to /home/runner/work/sps_genai/sps_genai/models/gpt2_format_lora
+RL reward: +1 for both required markers; partial credit for either one; -0.1 when neither is present. Required ending: 'Let me know if you have any other questions.'
