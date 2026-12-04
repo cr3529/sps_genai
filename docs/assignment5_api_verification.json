@@ -1,0 +1,9 @@
+{
+  "endpoint": "POST /generate_with_llm",
+  "http_status": 200,
+  "docker_image": "sps-genai-assignment5",
+  "generated_text_starts_with_required_prefix": true,
+  "generated_text_ends_with_required_suffix": true,
+  "raw_completion_format_reward": -0.1,
+  "raw_completion_format_valid": false
+}
