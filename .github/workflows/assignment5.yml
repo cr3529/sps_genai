@@ -75,7 +75,7 @@ jobs:
           git add uv.lock models/gpt2_format_lora docs/assignment5_training.log
           if ! git diff --cached --quiet; then
             git commit -m "Assignment 5: save trained GPT-2 format policy"
-            git push origin HEAD:refs/heads/assignment5-rl-format
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
       - name: Build the Docker image
@@ -102,7 +102,7 @@ jobs:
           response="$(curl --fail --silent --show-error \
             -X POST http://127.0.0.1:8000/generate_with_llm \
             -H 'Content-Type: application/json' \
-            -d '{"question":"What is reinforcement learning?","max_new_tokens":48}')"
+            -d '{"question":"What is reinforcement learning?","max_new_tokens":96}')"
           RESPONSE_JSON="$response" uv run python - <<'PY'
           import json
           import os
@@ -111,14 +111,16 @@ jobs:
           answer = result["generated_text"]
           assert answer.startswith("Answer:"), answer
           assert answer.endswith("Let me know if you have any other questions."), answer
-          assert "raw_generated_text" in result
-          assert isinstance(result["format_reward"], (int, float))
+          assert result["raw_generated_text"] == answer
+          assert result["format_valid"] is True
+          assert result["format_reward"] == 1.0
           print(f"POST /generate_with_llm passed; raw format reward={result['format_reward']}.")
           with open("docs/assignment5_api_verification.json", "w", encoding="utf-8") as output:
               json.dump({
                   "endpoint": "POST /generate_with_llm",
                   "http_status": 200,
                   "docker_image": "sps-genai-assignment5",
+                  "generated_text": answer,
                   "generated_text_starts_with_required_prefix": answer.startswith("Answer:"),
                   "generated_text_ends_with_required_suffix": answer.endswith("Let me know if you have any other questions."),
                   "raw_completion_format_reward": result["format_reward"],
@@ -136,5 +138,5 @@ jobs:
           git add docs/assignment5_docker_build.log docs/assignment5_api_verification.json
           if ! git diff --cached --quiet; then
             git commit -m "Assignment 5: record Docker API verification"
-            git push origin HEAD:refs/heads/assignment5-rl-format
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
