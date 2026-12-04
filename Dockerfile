@@ -9,11 +9,12 @@ ENV PATH="/root/.local/bin/:$PATH"
 WORKDIR /code
 
 COPY pyproject.toml uv.lock /code/
-RUN uv sync --frozen
+RUN uv sync
 
 COPY ./app /code/app
 COPY ./helper_lib /code/helper_lib
 COPY ./models /code/models
+COPY ./train_assignment5.py /code/train_assignment5.py
 
 ENV OMP_NUM_THREADS=4
 ENV MKL_NUM_THREADS=4

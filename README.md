@@ -1,3 +1,68 @@
+# Assignment 5 Reinforcement Learning Post-Training
+
+This repository extends the same FastAPI/Docker application through Assignment 5.
+It fine-tunes `openai-community/gpt2` on the top-ranked answers in Berkeley's Nectar
+dataset, then applies REINFORCE with a rule-based reward to teach the model a required
+response format.
+
+## Assignment 5: GPT-2 question answering and RL format post-training
+
+The selected response format is:
+
+- Start with `Answer:`
+- End with `Let me know if you have any other questions.`
+
+The reward is `+1` when both conditions hold, partial credit when exactly one holds,
+and `-0.1` when neither holds. The Module 9 SFT stage uses the highest-ranked Nectar
+answer for each prompt. A LoRA adapter is used so
+the trained weights are small enough to include with the Docker project; the frozen
+base remains `openai-community/gpt2`.
+
+### Train the model
+
+```bash
+uv sync
+uv run python train_assignment5.py --max-samples 256 --sft-epochs 1 --rl-episodes 100
+```
+
+The script creates train and held-out test DataLoaders, reports SFT training/test loss,
+samples rollouts, computes the format reward, and updates the policy with REINFORCE.
+The final adapter is saved to `models/gpt2_format_lora/`. The first run downloads the
+GPT-2 base model and the Nectar dataset from Hugging Face. Increase `--max-samples`,
+`--sft-epochs`, and `--rl-episodes` for a longer run.
+
+### Build and run the API
+
+Train the adapter before building the image so the Docker image contains the learned
+policy weights:
+
+```bash
+docker build -t sps-genai-assignment5 .
+docker run --rm -p 8000:80 sps-genai-assignment5
+```
+
+Ask a question at `POST /generate_with_llm`:
+
+```json
+{"question": "What is reinforcement learning?", "max_new_tokens": 96}
+```
+
+```bash
+curl -X POST http://127.0.0.1:8000/generate_with_llm \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What is reinforcement learning?","max_new_tokens":96}'
+```
+
+The response includes the formatted `generated_text`, the model's unmodified
+`raw_generated_text`, and whether the raw completion earned the format reward. The API
+also accepts the Module 9 field name `start_word` as a compatibility alias for
+`question`. Existing `/generate` and `/generate_text` bigram endpoints remain available.
+
+Worked calculations for the assignment's theory questions are in
+`docs/assignment5_theory.md`.
+
+---
+
 # Assignment 4 Energy Based and Diffusion Image Generation
 
 This extends the existing Applied Generative AI API with two CIFAR-10 generators.

@@ -6,12 +6,15 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "en-core-web-lg",
+    "datasets>=3.3",
     "fastapi[standard]>=0.141.1",
     "matplotlib>=3.8",
+    "peft>=0.14",
     "pillow>=10.0",
     "spacy>=3.8.16",
     "torch>=2.6",
     "torchvision>=0.21",
+    "transformers>=4.48,<5",
 ]
 
 [tool.uv.sources]
