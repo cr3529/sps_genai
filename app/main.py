@@ -3,15 +3,16 @@ import torch
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.responses import Response
 from PIL import UnidentifiedImageError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.bigram_model import BigramModel
 from app.digit_generator import MAX_SAMPLES, DigitGenerator
 from app.image_classifier import CIFAR10_CLASSES, ImageClassifier
 from app.generative_routes import router as generative_router
+from app.llm_policy import FORMAT_SUFFIX, format_reward, format_valid, get_llm_policy
 
 torch.set_num_threads(4)
-app = FastAPI(title="Applied Generative AI", version="4.0")
+app = FastAPI(title="Applied Generative AI", version="5.0")
 app.include_router(generative_router)
 
 corpus = [
@@ -32,6 +33,15 @@ class TextGenerationRequest(BaseModel):
     length: int
 
 
+class LLMGenerationRequest(BaseModel):
+    """Accept a natural-language question or the Module 9 start_word field."""
+
+    question: str | None = Field(default=None, min_length=1, max_length=4000)
+    start_word: str | None = Field(default=None, min_length=1, max_length=4000)
+    length: int | None = Field(default=None, ge=1, le=256)
+    max_new_tokens: int | None = Field(default=None, ge=1, le=256)
+
+
 class EmbeddingRequest(BaseModel):
     word: str
 
@@ -42,9 +52,47 @@ def read_root():
 
 
 @app.post("/generate")
+@app.post("/generate_text")
 def generate_text(request: TextGenerationRequest):
     generated_text = bigram_model.generate_text(request.start_word, request.length)
     return {"generated_text": generated_text}
+
+
+@app.post("/generate_with_llm")
+def generate_with_llm(request: LLMGenerationRequest):
+    """Answer a question with the GPT-2 policy post-trained for a response format."""
+    question = request.question or request.start_word
+    if not question:
+        raise HTTPException(
+            status_code=422,
+            detail="Provide either 'question' or the Module 9-compatible 'start_word'.",
+        )
+
+    try:
+        generated = get_llm_policy().generate(
+            question, request.max_new_tokens or request.length or 96
+        )
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (ImportError, OSError) as error:
+        raise HTTPException(status_code=503, detail=f"GPT-2 policy is unavailable: {error}") from error
+
+    raw_text = generated.strip()
+    score = format_reward(raw_text)
+    valid = format_valid(raw_text)
+    # This display wrapper keeps the API's promised format even when a sampled
+    # completion misses the RL reward. The raw completion and reward stay visible.
+    answer = raw_text
+    if not answer.startswith("Answer:"):
+        answer = f"Answer: {answer}" if answer else "Answer:"
+    if not answer.endswith(FORMAT_SUFFIX):
+        answer = f"{answer.rstrip()}\n\n{FORMAT_SUFFIX}"
+    return {
+        "generated_text": answer,
+        "raw_generated_text": raw_text,
+        "format_reward": score,
+        "format_valid": valid,
+    }
 
 
 @app.post("/embedding")
